@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-dark: #2c070b;
+      --burgundy: #4b0f16;
+      --burgundy-card: #5f141d;
+      --gold: #e5c896;
+      --gold-soft: #c9a66b;
+      --cream: #f7f1e8;
+      --ink: #3b2a26;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+background: radial-gradient(circle at top, #5a121a 0%, var(--burgundy-dark) 75%);
+color: var(--gold);
+font-family: 'Cairo', sans-serif;
+display: flex;
+justify-content: center;
+min-height: 100vh;
+}
+
+
+
+.phone-frame {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  box-shadow: none;
+  overflow-x: hidden;
+  position: relative;
+}
+
+    .screen {
+      display: none;
+      padding: 36px 22px 64px;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .envelope {
+      width: 130px;
+      height: 86px;
+      background: #6e1822;
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 6px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 58%, 100% 0);
+      background: #551018;
+      border-bottom: 1px solid rgba(229,200,150,0.35);
+    }
+
+    .seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--burgundy-dark);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      z-index: 2;
+      margin-top: 12px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .script-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 54px;
+      line-height: 1.05;
+      color: var(--gold);
+      direction: ltr;
+    }
+
+    .pass-box {
+      width: 100%;
+      max-width: 310px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(229,200,150,0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--cream);
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 4px;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 260px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(229,200,150,0.12);
+      color: var(--gold);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { background: var(--gold); color: var(--burgundy-dark); }
+
+    .error-msg {
+      min-height: 20px;
+      font-size: 13px;
+      color: #ffb4b4;
+    }
+
+    .content {
+      display: none;
+      padding: 28px 18px 80px;
+      gap: 28px;
+      flex-direction: column;
+    }
+
+    .content.active { display: flex; }
+
+    .letter-card {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 34px 24px;
+      border-radius: 6px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.4);
+      background-image:
+        radial-gradient(circle at 0 12px, transparent 7px, var(--cream) 7.5px),
+        radial-gradient(circle at 100% 12px, transparent 7px, var(--cream) 7.5px);
+      background-size: 100% 24px;
+    }
+
+    .letter-heading {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      letter-spacing: 2.5px;
+      margin-bottom: 18px;
+      color: #6e1822;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .banner {
+      background: var(--burgundy-card);
+      border: 1px solid rgba(229,200,150,0.35);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .banner h3 {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 3px;
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    .banner p {
+      font-family: 'Alex Brush', cursive;
+      font-size: 26px;
+      color: var(--gold-soft);
+      direction: ltr;
+    }
+
+    .player-box {
+      background: linear-gradient(180deg, #5d131c 0%, #33080d 100%);
+      border: 1px solid rgba(229,200,150,0.35);
+      border-radius: 16px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .vinyl {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(#171717 0, #171717 4px, #2b2b2b 5px, #171717 8px);
+      display: grid;
+      place-items: center;
+      border: 3px solid rgba(229,200,150,0.35);
+      animation: spin 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl.playing { animation-play-state: running; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: var(--cream);
+      color: var(--burgundy-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .upload-label {
+      font-size: 12px;
+      color: var(--gold-soft);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- 1. Lock Screen -->
+    <section id="lockScreen" class="screen active">
+      <div class="envelope"><div class="seal">&hearts;</div></div>
+      <div class="kicker">A LITTLE SOMETHING</div>
+      <div class="script-title">just for you</div>
+      <div class="kicker">TYPE THE PASSWORD TO OPEN IT</div>
+      <input id="passInput" class="pass-box" type="password" placeholder="password" />
+      <button id="unlockBtn" class="btn">UNLOCK</button>
+      <div id="errorMsg" class="error-msg"></div>
+    </section>
+
+    <!-- 2. Envelope Screen -->
+    <section id="welcomeScreen" class="screen">
+      <div class="kicker">FOR MY FAVOURITE PERSON</div>
+      <div class="script-title" style="font-size: 40px;">i made you a little gift</div>
+      <div class="envelope"><div class="seal">&hearts;</div></div>
+      <button id="openBtn" class="btn">OPEN IT</button>
+    </section>
+
+    <!-- 3. Letter + Music -->
+    <main id="mainContent" class="content">
+      <article class="letter-card">
+        <div class="letter-heading">TO MY FAVOURITE PERSON</div>
+        <div id="letterText" class="letter-body"></div>
+      </article>
+
+      <div class="banner">
+        <h3>BEST SONG</h3>
+        <p>press play</p>
+      </div>
+
+      <section class="player-box">
+        <div class="kicker">Our Track</div>
+        <div id="vinyl" class="vinyl"> 
+          <button id="playBtn" class="play-btn">&#9654;</button>
+        </div>
+        <div class="script-title" style="font-size: 36px;">your song here</div>
+     
+               <section class="player-box">
+      
+        <input id="audioUpload" type="file" accept="audio/*" hidden />
+
+        <audio id="audioPlayer" src="song.mp3">preload="metadata" playsinline</audio>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const CONFIG = {
+      password: "aprora",
+      letter: `Happy Birthday to my love i know you're surprised now and you're smiling  i want you to know how much i love you, you're the most important person in my life, that's your first birthday with me and i want to make it special, you don't know how much i did effort with this actually i put so much effort but you deserve it, i want to do something special as usual cause you're not dating anyone
+      (you have the prettiest and smartest girl on the world ) 
+      Happy birtday to my bestie and my hero at the same time,you make my life so much beautiful just by being in it and i'm so lucky to have you by my side 3shomty you're the man of my dreams,you're the male version of me and i'm so confindent to tell you i want to live with you forever ,thank you for being a part of my life, thank you for always being the source of happiness, i don't know how to explain the words and how much you mean to me 
+      You always have a way of making everything feel better even on my worst days. I know this year isn't easy but i trust my hero.
+       we'll pass everything together ya babe.I hope you always know how loved you are. No matter what life brings us, I'll always be grateful for you, for us and for every little moment we've shared`
+    };
+
+    const lockScreen = document.getElementById("lockScreen");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const mainContent = document.getElementById("mainContent");
+    const passInput = document.getElementById("passInput");
+    const errorMsg = document.getElementById("errorMsg");
+
+    const letterEl = document.getElementById("letterText");
+    if (letterEl) letterEl.textContent = CONFIG.letter;
+
+    function unlock() {
+      if (passInput.value.trim().toLowerCase() === CONFIG.password.toLowerCase()) {
+        errorMsg.textContent = ""; 
+        lockScreen.classList.remove("active");
+        welcomeScreen.classList.add("active");
+      } else {
+        errorMsg.textContent = "الباسوورد غلط، جرب تاني.";
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      welcomeScreen.classList.remove("active");
+      mainContent.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const audio = document.getElementById("audioPlayer");
+    const playBtn = document.getElementById("playBtn");
+    const vinyl = document.getElementById("vinyl");
+
+    if (playBtn && audio && vinyl) {
+      playBtn.addEventListener("click", async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            playBtn.textContent = "❚❚";
+            vinyl.classList.add("playing");
+          } catch {
+            errorMsg.textContent = "ارفعي ملف الأغنية من الزر اللي تحت الأسطوانة.";
+          }
+        } else {
+          audio.pause();
+          playBtn.textContent = "▶";
+          vinyl.classList.remove("playing");
+        }
+      });
+    }
+
+  </script>
+</body>
+</html>
